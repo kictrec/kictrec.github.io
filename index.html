@@ -1,23 +1,25 @@
 <!DOCTYPE html>
-<html lang="ko">
+<html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>안동하천실험센터 시설 맵</title>
+<title>KICT River Experiment Center · Facility Map</title>
 <style>
   :root{
     --bg:#0e1416; --ink:#eef3f2; --muted:#9fb0ad; --panel:#151d20; --line:#26343b;
   }
   *{box-sizing:border-box;margin:0;padding:0;min-width:0}
   body{background:var(--bg);color:var(--ink);line-height:1.5;
-    font-family:"Pretendard","Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic",system-ui,sans-serif;
+    font-family:"Segoe UI","Helvetica Neue",Arial,"Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif;
     -webkit-text-size-adjust:100%}
   .wrap{max-width:1600px;margin:0 auto}
 
-  /* 머리글 */
+  /* header */
   header{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;padding:14px 16px}
   header h1{font-size:clamp(17px,2.2vw,22px);font-weight:700;letter-spacing:-.02em}
-  header h1 span{color:var(--muted);font-weight:500}
+  header h1 span{color:#ec9a28;font-weight:700}
+  .stats{display:flex;flex-wrap:wrap;gap:4px 16px;margin-top:4px;color:var(--muted);font-size:13px}
+  .stats b{color:var(--ink);font-weight:600;white-space:nowrap}
   .links{display:flex;flex-wrap:wrap;gap:8px}
   .links a,.links button{display:inline-flex;align-items:center;min-height:38px;padding:0 14px;border-radius:999px;
     border:1px solid var(--line);background:#1b262a;color:var(--ink);text-decoration:none;font:inherit;font-size:14px;cursor:pointer}
@@ -25,7 +27,7 @@
   body.edit .links button{display:inline-flex}
   .links button.on{background:#ffcb3d;color:#111;border-color:#ffcb3d}
 
-  /* 사진 + 마커 */
+  /* photo + markers */
   .stage{position:relative;width:100%;aspect-ratio:var(--ar,1.778);background:#1a2326;overflow:hidden}
   .stage img.bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;user-select:none;-webkit-user-drag:none}
   .stage.picking{cursor:crosshair}
@@ -51,7 +53,7 @@
   .coord{position:absolute;top:10px;left:50%;transform:translateX(-50%);background:#ffcb3d;color:#111;
     font:600 13px ui-monospace,monospace;padding:7px 12px;border-radius:8px;z-index:6}
 
-  /* 범례 */
+  /* legend */
   .legend{display:flex;flex-wrap:wrap;gap:8px;padding:12px 16px;border-bottom:1px solid var(--line)}
   .legend button{display:inline-flex;align-items:center;gap:8px;min-height:38px;padding:0 14px;border-radius:999px;
     border:1px solid var(--line);background:var(--panel);color:var(--ink);font:inherit;font-size:14px;cursor:pointer}
@@ -60,7 +62,7 @@
   .legend button.off{opacity:.4}
   .legend small{margin-left:auto;align-self:center;color:var(--muted);font-size:13px}
 
-  /* 상세 정보 */
+  /* detail */
   .detail{padding:22px 16px 8px;scroll-margin-top:8px}
   .detail .empty-msg{color:var(--muted);font-size:15px;padding:6px 0 14px}
   .dhead{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;margin-bottom:14px}
@@ -70,6 +72,7 @@
   .nav{display:flex;gap:6px;flex:none}
   .nav button{width:40px;height:40px;border-radius:50%;border:1px solid var(--line);background:var(--panel);color:var(--ink);font-size:18px;cursor:pointer}
   .dbody{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:24px;align-items:start}
+  .dbody.solo{grid-template-columns:minmax(0,640px)}
   @media (max-width:760px){.dbody{grid-template-columns:minmax(0,1fr);gap:16px}}
   .media{border-radius:10px;overflow:hidden;aspect-ratio:16/9;background:linear-gradient(135deg,#1d2a2e,#0b1012)}
   .media a,.media div.thumb{position:relative;display:block;width:100%;height:100%;color:#fff;text-decoration:none}
@@ -87,7 +90,7 @@
   td{font-variant-numeric:tabular-nums}
   .note{color:var(--muted);font-size:13px;margin-top:10px}
 
-  /* 시설 목록 */
+  /* facility list */
   .list{padding:18px 16px 40px}
   .list h3{font-size:14px;color:var(--muted);font-weight:600;margin:18px 0 8px;display:flex;align-items:center;gap:8px}
   .list h3 i{width:10px;height:10px;border-radius:50%;background:var(--c)}
@@ -103,27 +106,29 @@
 <body>
 <div class="wrap">
   <header>
-    <h1><span>KICT</span> 안동하천실험센터</h1>
+    <div><h1><span>KICT</span> River Experiment Center</h1>
+      <p class="stats"><span>Site Area <b>193,051 m²</b></span><span>Max. Discharge <b>10 m³/s</b></span><span>Longest Channel <b>682 m</b></span></p></div>
     <div class="links">
-      <a href="https://maps.app.goo.gl/5iMxZHRUBtXomc6QA" target="_blank" rel="noopener">Google 지도 ↗</a>
-      <a href="https://naver.me/x0OAY2pr" target="_blank" rel="noopener">네이버 지도 ↗</a>
-      <button id="pickBtn" type="button">좌표 찍기</button>
+      <a href="https://maps.app.goo.gl/5iMxZHRUBtXomc6QA" target="_blank" rel="noopener">Google Maps ↗</a>
+      <a href="https://naver.me/x0OAY2pr" target="_blank" rel="noopener">Naver Map ↗</a>
+      <a href="https://www.youtube.com/@KICTREC" target="_blank" rel="noopener">YouTube ↗</a>
+      <button id="pickBtn" type="button">Pick coordinates</button>
     </div>
   </header>
 
   <div class="stage" id="stage">
-    <img class="bg" id="bg" alt="안동하천실험센터 드론 전경">
+    <img class="bg" id="bg" alt="Aerial view of the KICT River Experiment Center">
     <div class="coord hidden" id="coord"></div>
   </div>
 
-  <div class="legend" id="legend"><small>번호를 누르면 아래에 상세 정보가 나옵니다</small></div>
+  <div class="legend" id="legend"><small>Tap a number to see details below</small></div>
 
   <section class="detail" id="detail">
-    <p class="empty-msg">사진의 번호나 아래 목록에서 시설을 선택하세요.</p>
+    <p class="empty-msg">Select a facility on the photo or from the list below.</p>
   </section>
 
   <section class="list" id="list"></section>
-  <footer>© KICT 안동하천실험센터</footer>
+  <footer>KICT River Experiment Center (REC) · 942 Agok-gil, Namhu-myeon, Andong-si, Gyeongsangbuk-do 36754, Republic of Korea · Tel. +82-54-843-1801</footer>
 </div>
 
 <script>const PHOTOS = {
@@ -135,78 +140,76 @@
 <script>
 {
 const CONFIG = {
-  background: EMBEDDED_BG,   // 원본 해상도로 쓰려면 "drone.jpg" 처럼 파일명으로 교체
+  background: EMBEDDED_BG,
 
-  // 구분 (색은 자유롭게 변경)
+  // categories (colours can be changed freely)
   categories: {
-    channel: { name: "실험수로",       color: "#ff8a3d" },
-    site:    { name: "실험장",         color: "#ffcb3d" },
-    supply:  { name: "공급·순환 설비", color: "#5cc96b" },
+    channel: { name: "Experimental Channels",           color: "#ff8a3d" },
+    site:    { name: "Experimental Sites",              color: "#ffcb3d" },
+    supply:  { name: "Supply & Circulation Facilities", color: "#5cc96b" },
   },
 
-  // cat: 위 categories의 키 / x,y: 실제 위치(사진 기준 %)
-  // lx,ly: (선택) 마커가 몰릴 때 마커를 띄울 위치 — 실제 위치까지 가는 선이 그려짐
+  // cat: category key / x, y: actual location (% of photo)
+  // lx, ly: (optional) marker position when markers crowd — a leader line is drawn to x, y
   sites: [
-    { no: 1,  cat: "channel", name: "급경사 수로", x: 62.3, y: 41.2 },
-    { no: 2,  cat: "channel", name: "직선 수로", x: 48.6, y: 49.1 },
-    { no: 3,  cat: "channel", name: "사행 수로", x: 36.8, y: 51.1 },
-    { no: 4,  cat: "channel", name: "순환 수로", x: 24.9, y: 75.6 },
-    { no: 5,  cat: "site",    name: "맨홀 안전 실험장",   x: 64.2, y: 30.2, lx: 62.5, ly: 21.5 },
-    { no: 6,  cat: "site",    name: "고유속 실험장",   x: 62.2, y: 32.2, lx: 56.5, ly: 33.5 },
-    { no: 7,  cat: "site",    name: "수리모형 실험장",   x: 55.2, y: 57.1 },
-    { no: 8,  cat: "site",    name: "도시홍수 파일럿 실험장",   x: 68.2, y: 47.3 },
-    { no: 9,  cat: "supply",  name: "펌프 시설",     x: 66.3, y: 32.0, lx: 71.0, ly: 26.0 },
-    { no: 10, cat: "supply",  name: "취수 시설",    x: 61.7, y: 28.9, lx: 56.0, ly: 24.0 },
-    { no: 11, cat: "supply",  name: "유출 시설",    x: 11.5, y: 70.5 },
-    { no: 12, cat: "supply",  name: "저류 시설",    x: 75.9, y: 71.2 },
-  ].map(s => ({
-    desc: "", photo: "", youtube: "", note: "",
-    specs: [["길이", "—"], ["폭", "—"], ["최대 유량", "—"]],
-    ...s
-  }))
+    { no: 1,  cat: "channel", name: "Steep-Slope Channel",   x: 62.3, y: 41.2 },
+    { no: 2,  cat: "channel", name: "Straight Channel",      x: 48.6, y: 49.1 },
+    { no: 3,  cat: "channel", name: "Meandering Channel",    x: 36.8, y: 51.1 },
+    { no: 4,  cat: "channel", name: "Recirculating Channel", x: 24.9, y: 75.6 },
+    { no: 5,  cat: "site",    name: "Manhole Safety",        x: 64.2, y: 30.2, lx: 62.5, ly: 21.5 },
+    { no: 6,  cat: "site",    name: "High-Velocity Flow",    x: 62.2, y: 32.2, lx: 56.5, ly: 33.5 },
+    { no: 7,  cat: "site",    name: "Hydraulic Model",       x: 55.2, y: 57.1 },
+    { no: 8,  cat: "site",    name: "Urban Flood Pilot",     x: 68.2, y: 47.3 },
+    { no: 9,  cat: "supply",  name: "Pump Facility",         x: 66.3, y: 32.0, lx: 71.0, ly: 26.0 },
+    { no: 10, cat: "supply",  name: "Intake Facility",       x: 61.7, y: 28.9, lx: 56.0, ly: 24.0 },
+    { no: 11, cat: "supply",  name: "Outlet Facility",       x: 11.5, y: 70.5 },
+    { no: 12, cat: "supply",  name: "Storage Pond",          x: 75.9, y: 71.2 },
+  ].map(s => ({ desc: "", photo: "", youtube: "", note: "", specs: [], ...s }))
 };
 
-/* 각 시설의 상세 내용은 여기서 번호별로 덮어쓰기
-   photo   : 패널에 보일 사진 (파일 경로 또는 PHOTOS.xxx)
-   youtube : 유튜브 주소 그대로 붙여넣기 (예: "https://youtu.be/xxxxxxxxxxx")
-             → 사진의 재생 버튼을 누르면 유튜브가 새 탭으로 열림
-             → photo 를 비워두면 유튜브 썸네일이 자동으로 사진이 됨 */
+/* Per-facility details, keyed by number
+   desc    : one-line description
+   specs   : [["Label", "Value"], ...]  (rows left empty are hidden)
+   photo   : image for the detail panel (file path or PHOTOS.xxx)
+   youtube : YouTube URL as-is (e.g. "https://youtu.be/xxxxxxxxxxx") — the play button opens it in a new tab;
+             if photo is empty, the YouTube thumbnail is used */
 const DETAILS = {
   1: {
-    desc: "A1 수로 · 호안블록 수리안정성 검·인증 실험 등",
+    desc: "Full-scale channel (A1) for hydraulic stability testing and certification of revetment blocks",
     specs: [
-      ["총연장", "594.0 m"],
-      ["실험구간 연장", "434.0 m"],
-      ["상·하류단 표고차", "4.50 m (총연장 기준)"],
-      ["하상경사", "1/70"],
-      ["단면", "단단면 · 바닥 3 m / 수면 11 m"],
+      ["Total length", "594.0 m"],
+      ["Test reach", "434.0 m"],
+      ["Elevation drop", "4.50 m (over total length)"],
+      ["Bed slope", "1/70"],
+      ["Cross-section", "Single channel · 3 m bottom / 11 m top width"],
     ],
-    note: "출처: 한국수자원학회 학술발표 논문(2011, 2023) — 최신 제원 확인 필요"
+    note: "Source: KWRA conference proceedings (2011, 2023)"
   },
   2: {
-    specs: [["연장", "약 500–600 m"], ["단면 폭", "바닥 3 m / 수면 11 m"], ["하상경사", "—"]],
-    note: "출처: 물과 미래(2011) — 최신 제원 확인 필요"
+    desc: "Full-scale straight channel",
+    specs: [["Length", "approx. 500–600 m"], ["Width", "3 m bottom / 11 m top"]],
+    note: "Source: Water for Future (KWRA, 2011)"
   },
   3: {
-    desc: "사행도별 구간에서 만곡부 2차류·하상변동 실험",
+    desc: "Secondary flow and bed evolution in bends, across reaches of different sinuosity",
     photo: PHOTOS.meander, youtube: "https://youtu.be/_ruXvHvzTqc",
-    specs: [["사행도", "1.2 / 1.5 / 1.7 구간"], ["연장", "약 500–600 m"], ["단면 폭", "바닥 3 m / 수면 11 m"]],
-    note: "출처: 한국수자원학회 학술발표 논문(2015) — 최신 제원 확인 필요"
+    specs: [["Sinuosity", "1.2 / 1.5 / 1.7 reaches"], ["Length", "approx. 500–600 m"], ["Width", "3 m bottom / 11 m top"]],
+    note: "Source: KWRA conference proceedings (2015)"
   },
   5: { photo: PHOTOS.manhole, youtube: "https://youtu.be/ZjZuNBO5lWg" },
-  8: { photo: PHOTOS.urban_flood, youtube: "https://youtu.be/ZxoohqWYshg" },
   6: {
+    desc: "Channel B1 · hydraulic testing of revetment materials under high-velocity flow",
     youtube: "https://youtu.be/Kr1C0fre1kM",
-    desc: "B1 수로 · 고유속 조건 호안재료 수리 검토 실험",
-    specs: [["하상경사", "1/7"]],
-    note: "출처: 한국수자원학회 학술발표 논문(2023) — 최신 제원 확인 필요"
+    specs: [["Bed slope", "1/7"]],
+    note: "Source: KWRA conference proceedings (2023)"
   },
+  8: { photo: PHOTOS.urban_flood, youtube: "https://youtu.be/ZxoohqWYshg" },
   9: {
-    specs: [["최대 공급유량", "8 m³/s"]],
-    note: "출처: 한국수자원학회 학술발표 논문(2012) — 최신 제원 확인 필요"
+    desc: "Supplies flow to the experimental channels",
+    specs: [["Max. discharge", "10 m³/s"]],
   },
 };
-Object.entries(DETAILS).forEach(([no, d]) => Object.assign(CONFIG.sites.find(s => s.no == no), d));
+
 Object.entries(DETAILS).forEach(([no, d]) => Object.assign(CONFIG.sites.find(s => s.no == no), d));
 
 const $ = id => document.getElementById(id);
@@ -214,13 +217,13 @@ const stage = $("stage"), bg = $("bg"), detail = $("detail");
 const sites = CONFIG.sites, cats = CONFIG.categories;
 let current = -1, picking = false;
 
-/* 사진 */
+/* photo */
 bg.onload = () => stage.style.setProperty("--ar", bg.naturalWidth / bg.naturalHeight);
 bg.src = CONFIG.background;
 const sizer = new ResizeObserver(() => stage.style.setProperty("--u", stage.clientWidth / 100 + "px"));
 sizer.observe(stage);
 
-/* 마커 + 연결선 */
+/* markers + leader lines */
 const NS = "http://www.w3.org/2000/svg";
 const leaders = document.createElementNS(NS, "svg");
 leaders.setAttribute("class", "leaders");
@@ -251,7 +254,7 @@ sites.forEach((s, i) => {
   s.el = b; s.parts.push(b);
 });
 
-/* 범례 (켜기/끄기) */
+/* legend (toggle) */
 const legend = $("legend");
 Object.entries(cats).forEach(([key, c]) => {
   const n = sites.filter(s => s.cat === key).length;
@@ -265,24 +268,24 @@ Object.entries(cats).forEach(([key, c]) => {
   legend.insertBefore(btn, legend.lastElementChild);
 });
 
-/* 시설 목록 */
+/* facility list */
 $("list").innerHTML = Object.entries(cats).map(([key, c]) => `
   <h3 style="--c:${c.color}"><i></i>${c.name}</h3>
   <div class="grid">${sites.map((s, i) => s.cat !== key ? "" : `
     <button type="button" class="item" data-i="${i}" style="--c:${c.color}">
-      <span class="n">${s.no}</span>${s.name}${s.youtube ? '<span class="yt">▶ 영상</span>' : ""}
+      <span class="n">${s.no}</span>${s.name}${s.youtube ? '<span class="yt">▶ Video</span>' : ""}
     </button>`).join("")}
   </div>`).join("");
 document.querySelectorAll(".item").forEach(el => el.addEventListener("click", () => select(+el.dataset.i, true)));
 
-/* 유튜브 주소 → 영상 ID */
+/* YouTube URL → video ID */
 function ytId(v){
   if (!v) return "";
   const m = v.match(/(?:youtu\.be\/|v=|shorts\/|embed\/)([\w-]{11})/);
   return m ? m[1] : (/^[\w-]{11}$/.test(v) ? v : "");
 }
 
-/* 상세 정보 표시 */
+/* show detail */
 function select(i, scroll){
   current = i;
   const s = sites[i], c = cats[s.cat];
@@ -294,19 +297,19 @@ function select(i, scroll){
   const img = s.photo || (id ? `https://img.youtube.com/vi/${id}/hqdefault.jpg` : "");
   const pic = img ? `<img src="${img}" alt="" onerror="this.remove()">` : "";
   let media;
-  if (url)      media = `<a href="${url}" target="_blank" rel="noopener">${pic}<span class="play"></span><span class="cap">유튜브에서 보기 ↗</span></a>`;
-  else if (img) media = `<div class="thumb nolink">${pic}<span class="play"></span><span class="cap">영상 링크 준비 중</span></div>`;
-  else          media = `<div class="noimg">사진 준비 중</div>`;
+  if (url)      media = `<a href="${url}" target="_blank" rel="noopener">${pic}<span class="play"></span><span class="cap">Watch on YouTube ↗</span></a>`;
+  else if (img) media = `<div class="thumb nolink">${pic}<span class="play"></span><span class="cap">Video coming soon</span></div>`;
+  else          media = "";
 
   detail.innerHTML = `
     <div class="dhead" style="--c:${c.color}">
       <div><span class="badge">${c.name}</span><h2>${s.no}. ${s.name}</h2>${s.desc ? `<p>${s.desc}</p>` : ""}</div>
-      <div class="nav"><button type="button" id="prev" aria-label="이전 시설">‹</button><button type="button" id="next" aria-label="다음 시설">›</button></div>
+      <div class="nav"><button type="button" id="prev" aria-label="Previous facility">‹</button><button type="button" id="next" aria-label="Next facility">›</button></div>
     </div>
-    <div class="dbody">
-      <div class="media">${media}</div>
+    <div class="dbody${media ? "" : " solo"}">
+      ${media ? `<div class="media">${media}</div>` : ""}
       <div>
-        <table>${(s.specs || []).map(([k, v]) => `<tr><th>${k}</th><td>${v}</td></tr>`).join("")}</table>
+        ${(s.specs || []).filter(([, v]) => v && v !== "—").length ? `<table>${s.specs.filter(([, v]) => v && v !== "—").map(([k, v]) => `<tr><th>${k}</th><td>${v}</td></tr>`).join("")}</table>` : ""}
         ${s.note ? `<p class="note">${s.note}</p>` : ""}
       </div>
     </div>`;
@@ -320,26 +323,26 @@ function select(i, scroll){
 }
 function step(d){ select((current + d + sites.length) % sites.length, false); }
 
-/* 발표용: ← → 키로 시설 넘기기 */
+/* presentation: ← → keys step through facilities */
 document.addEventListener("keydown", e => {
   if (e.key === "ArrowRight") { e.preventDefault(); step(1); }
   if (e.key === "ArrowLeft")  { e.preventDefault(); step(-1); }
 });
 
-/* 좌표 찍기 (주소 끝에 #edit 를 붙이면 버튼이 보임) */
+/* coordinate picker (add #edit to the URL to show the button) */
 if (location.hash === "#edit") document.body.classList.add("edit");
 $("pickBtn").addEventListener("click", () => {
   picking = !picking;
   $("pickBtn").classList.toggle("on", picking);
   stage.classList.toggle("picking", picking);
   $("coord").classList.toggle("hidden", !picking);
-  $("coord").textContent = "사진을 눌러 위치 확인";
+  $("coord").textContent = "Click the photo to read x, y";
 });
 stage.addEventListener("click", e => {
   if (!picking) return;
   const r = stage.getBoundingClientRect();
   const t = `x: ${((e.clientX - r.left) / r.width * 100).toFixed(1)}, y: ${((e.clientY - r.top) / r.height * 100).toFixed(1)}`;
-  $("coord").textContent = t + "  (복사됨)";
+  $("coord").textContent = t + "  (copied)";
   try { navigator.clipboard?.writeText(t).catch(() => {}); } catch (err) {}
 });
 }
