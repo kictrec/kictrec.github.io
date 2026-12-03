@@ -148,10 +148,17 @@ setTimeout(hideHelp, 7000);
 /* ---------- load GLB ---------- */
 async function fetchProgress(url){
   const r = await fetch(url); if (!r.ok) throw new Error("HTTP " + r.status);
+  // content-length may be the compressed size (servers can gzip the file), so it is only used for the progress bar
   const total = +r.headers.get("content-length") || 0;
-  if (!r.body || !total) return new Uint8Array(await r.arrayBuffer());
-  const reader = r.body.getReader(), out = new Uint8Array(total); let got = 0;
-  for (;;) { const { done, value } = await reader.read(); if (done) break; out.set(value, got); got += value.length; lbar.style.width = (got / total * 100).toFixed(0) + "%"; }
+  if (!r.body) return new Uint8Array(await r.arrayBuffer());
+  const reader = r.body.getReader(), chunks = []; let got = 0;
+  for (;;) {
+    const { done, value } = await reader.read(); if (done) break;
+    chunks.push(value); got += value.length;
+    if (total) lbar.style.width = Math.min(100, got / total * 100).toFixed(0) + "%";
+  }
+  const out = new Uint8Array(got); let o = 0;
+  for (const c of chunks) { out.set(c, o); o += c.length; }
   return out;
 }
 (async () => {
