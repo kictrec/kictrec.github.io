@@ -1,6 +1,13 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+<!-- Google tag -->
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-W3T7XX64"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+</script>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>KICT River Experiment Center · Facility Map</title>
@@ -510,9 +517,12 @@ function ytId(v){
 }
 
 /* show detail */
+function track(name, params){ try { window.gtag && gtag("event", name, params); } catch (e) {} }
+
 function select(i, scroll){
   current = i;
   const s = sites[i], c = cats[s.cat];
+  track("select_facility", { facility_no: s.no, facility_name: s.name, category: c.name });
   sites.forEach((o, k) => o.el.classList.toggle("active", k === i));
   document.querySelectorAll(".item").forEach(el => el.classList.toggle("active", +el.dataset.i === i));
 
@@ -543,6 +553,7 @@ function select(i, scroll){
     $("mainPic").src = photos[+b.dataset.k];
     detail.querySelectorAll(".gal button").forEach(x => x.classList.toggle("on", x === b));
   }));
+  detail.querySelector(".media a")?.addEventListener("click", () => track("video_click", { facility_no: s.no, facility_name: s.name }));
   $("prev").addEventListener("click", () => step(-1));
   $("next").addEventListener("click", () => step(1));
 
@@ -552,6 +563,8 @@ function select(i, scroll){
   }
 }
 function step(d){ select((current + d + sites.length) % sites.length, false); }
+
+document.querySelectorAll(".links a").forEach(a => a.addEventListener("click", () => track("header_link_click", { link: a.textContent.replace("↗", "").trim() })));
 
 /* presentation: ← → keys step through facilities */
 document.addEventListener("keydown", e => {
